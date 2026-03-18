@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sam Rasmussen — Operations &amp; Growth Portfolio</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap');
+
+  /* ═══════════════════ RESET & BASE ═══════════════════ */
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #FAF8F5;
+    --bg-alt: #F2EDE8;
+    --text: #2C2C2C;
+    --text-light: #6B6560;
+    --accent: #B8926A;
+    --accent-dark: #9A7852;
+    --white: #FFFFFF;
+    --border: #E5DDD4;
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'Inter', -apple-system, sans-serif;
+  }
+
+  html { scroll-behavior: smooth; font-size: 16px; }
+  body {
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    font-weight: 300;
+    -webkit-font-smoothing: antialiased;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; text-decoration: none; }
+
+  /* ═══════════════════ NAVIGATION ═══════════════════ */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 1.25rem 3rem;
+    display: flex; justify-content: space-between; align-items: center;
+    background: rgba(250,248,245,0.92);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.3s, padding 0.3s;
+  }
+  nav.scrolled { border-bottom-color: var(--border); padding: 0.9rem 3rem; }
+  .nav-brand {
+    font-family: var(--serif);
+    font-size: 1.35rem;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.78rem;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-light);
+    transition: color 0.3s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: -4px; left: 0;
+    width: 0; height: 1px; background: var(--accent);
+    transition: width 0.3s;
+  }
+  .nav-links a:hover { color: var(--text); }
+  .nav-links a:hover::after { width: 100%; }
+  .nav-toggle { display: none; background: none; border: none; cursor: pointer; padding: 0.5rem; }
+  .nav-toggle span { display: block; width: 22px; height: 1.5px; background: var(--text); margin: 5px 0; transition: 0.3s; }
+
+  /* ═══════════════════ SECTION NUMBERING ═══════════════════ */
+  .section-number {
+    font-family: var(--serif);
+    font-size: 5rem;
+    font-weight: 300;
+    color: var(--border);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+  .section-label {
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.75rem;
+    display: inline-block;
+  }
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 400;
+    line-height: 1.15;
+    margin-bottom: 1.5rem;
+  }
+
+  /* ═══════════════════ HERO ═══════════════════ */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 8rem 3rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-content {
+    max-width: 650px;
+    z-index: 2;
+    animation: fadeUp 1s ease-out;
+  }
+  .hero-eyebrow {
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 500;
+    margin-bottom: 1.5rem;
+  }
+  .hero-title {
+    font-family: var(--serif);
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    font-weight: 300;
+    line-height: 1.05;
+    margin-bottom: 1.5rem;
+  }
+  .hero-title em {
+    font-style: italic;
+    font-weight: 300;
+    color: var(--accent-dark);
+  }
+  .hero-subtitle {
+    font-size: 1.05rem;
+    color: var(--text-light);
+    max-width: 480px;
+    margin-bottom: 2.5rem;
+    line-height: 1.8;
+  }
+  .hero-cta {
+    display: inline-flex; align-items: center; gap: 0.75rem;
+    font-size: 0.78rem; font-weight: 500;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--text);
+    transition: gap 0.3s;
+  }
+  .hero-cta:hover { gap: 1.1rem; }
+  .hero-cta svg { transition: transform 0.3s; }
+  .hero-image {
+    position: absolute; right: 0; top: 0; bottom: 0;
+    width: 45%;
+    background: var(--bg-alt);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .hero-image-placeholder {
+    width: 75%; aspect-ratio: 3/4;
+    background: linear-gradient(135deg, var(--border) 0%, var(--bg-alt) 100%);
+    border-radius: 2px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    color: var(--text-light);
+    font-style: italic;
+    text-align: center;
+    padding: 2rem;
+  }
+
+  /* ═══════════════════ ABOUT ═══════════════════ */
+  .about {
+    padding: 8rem 3rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    align-items: center;
+  }
+  .about-image {
+    aspect-ratio: 4/5;
+    background: var(--bg-alt);
+    border-radius: 2px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--serif);
+    font-style: italic;
+    color: var(--text-light);
+  }
+  .about-text p {
+    color: var(--text-light);
+    margin-bottom: 1.5rem;
+    font-size: 0.95rem;
+  }
+  .about-stats {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem; margin-top: 2.5rem;
+    padding-top: 2.5rem; border-top: 1px solid var(--border);
+  }
+  .stat-number {
+    font-family: var(--serif);
+    font-size: 2.2rem;
+    font-weight: 400;
+    color: var(--text);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-light);
+    margin-top: 0.35rem;
+  }
+
+  /* ═══════════════════ SUMMARY ═══════════════════ */
+  .summary {
+    padding: 7rem 3rem;
+    background: var(--bg-alt);
+  }
+  .summary-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 2fr; gap: 5rem;
+    align-items: start;
+  }
+  .summary-points { display: flex; flex-direction: column; gap: 2.5rem; }
+  .summary-point {
+    padding-left: 1.5rem;
+    border-left: 2px solid var(--accent);
+  }
+  .summary-point h3 {
+    font-family: var(--serif);
+    font-size: 1.25rem;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+  }
+  .summary-point p { font-size: 0.9rem; color: var(--text-light); }
+
+  /* ═══════════════════ SKILLS ═══════════════════ */
+  .skills {
+    padding: 8rem 3rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .skills-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem; margin-top: 3rem;
+  }
+  .skill-card {
+    padding: 2.5rem 2rem;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .skill-card:hover { border-color: var(--accent); transform: translateY(-4px); }
+  .skill-icon {
+    width: 40px; height: 40px; margin-bottom: 1.5rem;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--accent);
+  }
+  .skill-card h3 {
+    font-family: var(--serif);
+    font-size: 1.3rem;
+    font-weight: 500;
+    margin-bottom: 0.75rem;
+  }
+  .skill-card p { font-size: 0.88rem; color: var(--text-light); }
+
+  /* ═══════════════════ FEATURED PROJECTS ═══════════════════ */
+  .projects {
+    padding: 8rem 3rem;
+    background: var(--bg-alt);
+  }
+  .projects-inner { max-width: 1200px; margin: 0 auto; }
+  .projects-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr);
+    gap: 2rem; margin-top: 3rem;
+  }
+  .project-card {
+    position: relative; overflow: hidden;
+    border-radius: 2px;
+    cursor: pointer;
+    group: true;
+  }
+  .project-image {
+    aspect-ratio: 4/3;
+    background: linear-gradient(135deg, #DCD3C9, #C8BDAE);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--serif);
+    font-style: italic;
+    color: var(--text-light);
+    font-size: 0.95rem;
+    transition: transform 0.6s ease;
+  }
+  .project-card:hover .project-image { transform: scale(1.03); }
+  .project-overlay {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    padding: 2.5rem 2rem;
+    background: linear-gradient(transparent, rgba(44,44,44,0.85));
+    color: var(--white);
+    transform: translateY(20px);
+    opacity: 0;
+    transition: all 0.4s ease;
+  }
+  .project-card:hover .project-overlay { transform: translateY(0); opacity: 1; }
+  .project-overlay .project-num {
+    font-family: var(--serif);
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    opacity: 0.7;
+    margin-bottom: 0.35rem;
+  }
+  .project-overlay h3 {
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    font-weight: 400;
+  }
+  .project-overlay p { font-size: 0.82rem; opacity: 0.8; margin-top: 0.35rem; }
+
+  /* ═══════════════════ CASE STUDIES ═══════════════════ */
+  .case-studies {
+    padding: 8rem 3rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .case-study {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem;
+    align-items: center;
+    padding: 5rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .case-study:nth-child(even) { direction: rtl; }
+  .case-study:nth-child(even) > * { direction: ltr; }
+  .case-study:last-child { border-bottom: none; }
+  .case-image {
+    aspect-ratio: 16/10;
+    background: var(--bg-alt);
+    border-radius: 2px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--serif);
+    font-style: italic;
+    color: var(--text-light);
+  }
+  .case-content .case-num {
+    font-family: var(--serif);
+    font-size: 3.5rem;
+    font-weight: 300;
+    color: var(--border);
+    line-height: 1;
+    margin-bottom: 0.75rem;
+  }
+  .case-content h3 {
+    font-family: var(--serif);
+    font-size: 1.8rem;
+    font-weight: 400;
+    margin-bottom: 1rem;
+  }
+  .case-content p {
+    font-size: 0.92rem;
+    color: var(--text-light);
+    margin-bottom: 1rem;
+  }
+  .case-tags { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 1.25rem; }
+  .case-tag {
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.4rem 0.9rem;
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    color: var(--text-light);
+  }
+
+  /* ═══════════════════ OTHER WORK ═══════════════════ */
+  .other-work {
+    padding: 7rem 3rem;
+    background: var(--bg-alt);
+  }
+  .other-work-inner { max-width: 1200px; margin: 0 auto; }
+  .work-list { margin-top: 3rem; }
+  .work-item {
+    display: grid; grid-template-columns: auto 1fr auto;
+    gap: 2rem; align-items: center;
+    padding: 2rem 0;
+    border-bottom: 1px solid var(--border);
+    transition: padding-left 0.3s;
+  }
+  .work-item:hover { padding-left: 1rem; }
+  .work-year {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    color: var(--text-light);
+    min-width: 60px;
+  }
+  .work-item h3 {
+    font-family: var(--serif);
+    font-size: 1.3rem;
+    font-weight: 400;
+  }
+  .work-item p { font-size: 0.85rem; color: var(--text-light); margin-top: 0.25rem; }
+  .work-arrow { color: var(--text-light); font-size: 1.2rem; }
+
+  /* ═══════════════════ TESTIMONIALS ═══════════════════ */
+  .testimonials {
+    padding: 8rem 3rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .testimonials-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2rem; margin-top: 3rem;
+  }
+  .testimonial-card {
+    padding: 2.5rem;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+  }
+  .testimonial-quote {
+    font-family: var(--serif);
+    font-size: 5rem;
+    color: var(--accent);
+    line-height: 0.5;
+    margin-bottom: 1.25rem;
+  }
+  .testimonial-card p {
+    font-size: 0.95rem;
+    color: var(--text-light);
+    font-style: italic;
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+  }
+  .testimonial-author { font-weight: 500; font-size: 0.88rem; }
+  .testimonial-role { font-size: 0.78rem; color: var(--text-light); margin-top: 0.15rem; }
+
+  /* ═══════════════════ RESUME / EXPERIENCE ═══════════════════ */
+  .resume {
+    padding: 7rem 3rem;
+    background: var(--bg-alt);
+  }
+  .resume-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5rem;
+  }
+  .resume-col h3 {
+    font-family: var(--serif);
+    font-size: 1.4rem;
+    font-weight: 500;
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid var(--accent);
+  }
+  .resume-entry { margin-bottom: 2.5rem; }
+  .resume-entry-period {
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 500;
+    margin-bottom: 0.3rem;
+  }
+  .resume-entry h4 {
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    font-weight: 500;
+    margin-bottom: 0.2rem;
+  }
+  .resume-entry .resume-place { font-size: 0.85rem; color: var(--text-light); margin-bottom: 0.5rem; }
+  .resume-entry p { font-size: 0.88rem; color: var(--text-light); }
+
+  /* ═══════════════════ CONTACT / CTA ═══════════════════ */
+  .contact {
+    padding: 8rem 3rem;
+    text-align: center;
+  }
+  .contact-inner { max-width: 700px; margin: 0 auto; }
+  .contact-title {
+    font-family: var(--serif);
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 300;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+  }
+  .contact-title em { font-style: italic; color: var(--accent-dark); }
+  .contact p {
+    font-size: 1rem;
+    color: var(--text-light);
+    margin-bottom: 3rem;
+    max-width: 500px;
+    margin-left: auto; margin-right: auto;
+  }
+  .contact-links {
+    display: flex; justify-content: center; gap: 3rem;
+    flex-wrap: wrap;
+  }
+  .contact-link {
+    display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+  }
+  .contact-link-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-light);
+  }
+  .contact-link-value {
+    font-family: var(--serif);
+    font-size: 1.05rem;
+    color: var(--text);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 2px;
+    transition: border-color 0.3s;
+  }
+  .contact-link-value:hover { border-color: var(--accent); }
+
+  /* ═══════════════════ FOOTER ═══════════════════ */
+  footer {
+    padding: 2.5rem 3rem;
+    border-top: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.78rem; color: var(--text-light);
+  }
+  .footer-social { display: flex; gap: 1.5rem; }
+  .footer-social a { transition: color 0.3s; }
+  .footer-social a:hover { color: var(--accent); }
+
+  /* ═══════════════════ ANIMATIONS ═══════════════════ */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ═══════════════════ RESPONSIVE ═══════════════════ */
+  @media (max-width: 968px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .nav-toggle { display: block; }
+    .nav-links.open {
+      display: flex; flex-direction: column;
+      position: absolute; top: 100%; left: 0; right: 0;
+      background: var(--bg); padding: 2rem;
+      border-bottom: 1px solid var(--border);
+      gap: 1.25rem;
+    }
+    .hero { flex-direction: column; padding: 7rem 1.5rem 3rem; min-height: auto; }
+    .hero-image {
+      position: relative; width: 100%; height: 350px; margin-top: 3rem;
+    }
+    .about { grid-template-columns: 1fr; gap: 3rem; padding: 5rem 1.5rem; }
+    .summary-inner { grid-template-columns: 1fr; gap: 3rem; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .case-study { grid-template-columns: 1fr; gap: 2rem; }
+    .case-study:nth-child(even) { direction: ltr; }
+    .resume-inner { grid-template-columns: 1fr; gap: 3rem; }
+    .work-item { grid-template-columns: 1fr; gap: 0.5rem; }
+    .work-year { min-width: auto; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; }
+    section { padding-left: 1.5rem !important; padding-right: 1.5rem !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════ NAVIGATION ═══════════════════ -->
+<nav id="navbar">
+  <a href="#" class="nav-brand">Sam Rasmussen</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about">About</a></li>
+    <li><a href="#summary">Summary</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#case-studies">Case Studies</a></li>
+    <li><a href="#testimonials">Testimonials</a></li>
+    <li><a href="#resume">Resume</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ═══════════════════ 01 · HERO ═══════════════════ -->
+<section class="hero" id="hero">
+  <div class="hero-content">
+    <p class="hero-eyebrow">Operations &amp; Growth Leader</p>
+    <h1 class="hero-title">Scaling <em>consumer</em><br>brands with clarity</h1>
+    <p class="hero-subtitle">Building the systems behind growth — inventory, forecasting, pricing, and cross-functional execution — while maintaining strong margins and brand integrity.</p>
+    <a href="#projects" class="hero-cta">
+      View Portfolio
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+  </div>
+  <div class="hero-image">
+    <div class="hero-image-placeholder">Your photo here<br><span style="font-size:0.8rem;opacity:0.7">(professional headshot)</span></div>
+  </div>
+</section>
+
+<!-- ═══════════════════ 02 · ABOUT ═══════════════════ -->
+<section class="about" id="about">
+  <div class="about-image reveal">
+    <span>Portrait photo</span>
+  </div>
+  <div class="about-text reveal">
+    <span class="section-number">01</span>
+    <p class="section-label">Introduction</p>
+    <h2 class="section-title">About Sam</h2>
+    <p>Operations and growth leader based in Los Angeles with 5+ years of experience scaling a multi-million-dollar consumer brand across wholesale and DTC channels. Currently the operational backbone at Karen Lazar Design, a demi-fine jewelry brand known for its 14k gold-filled beaded bracelets.</p>
+    <p>I partner closely with founders to translate strategy into execution, align teams around revenue-critical priorities, and create operational clarity in fast-moving environments.</p>
+    <div class="about-stats">
+      <div>
+        <div class="stat-number">5+</div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+      <div>
+        <div class="stat-number">100+</div>
+        <div class="stat-label">Retail Accounts</div>
+      </div>
+      <div>
+        <div class="stat-number">25%+</div>
+        <div class="stat-label">Wholesale Growth</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ 03 · PROFESSIONAL SUMMARY ═══════════════════ -->
+<section class="summary" id="summary">
+  <div class="summary-inner">
+    <div class="reveal">
+      <span class="section-number">02</span>
+      <p class="section-label">Professional Summary</p>
+      <h2 class="section-title">How I drive growth</h2>
+    </div>
+    <div class="summary-points reveal">
+      <div class="summary-point">
+        <h3>Systems-Driven Scaling</h3>
+        <p>I build the operational infrastructure that lets brands grow without breaking — from inventory planning and production forecasting to SKU optimization across hundreds of products and size variations.</p>
+      </div>
+      <div class="summary-point">
+        <h3>Wholesale + DTC Expertise</h3>
+        <p>Deep experience managing both B2B and direct-to-consumer channels simultaneously, including account acquisition, retention, pricing strategy, Shopify optimization, and full-funnel e-commerce operations.</p>
+      </div>
+      <div class="summary-point">
+        <h3>Founder-Level Partnership</h3>
+        <p>I work directly with founders on budgeting, forecasting, and growth strategy — translating big-picture vision into executable weekly priorities across marketing, production, fulfillment, and customer experience.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ 04 · SKILLS & TOOLS ═══════════════════ -->
+<section class="skills" id="skills">
+  <div class="reveal">
+    <span class="section-number">03</span>
+    <p class="section-label">Skills &amp; Tools</p>
+    <h2 class="section-title">Core capabilities</h2>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-card reveal">
+      <div class="skill-icon">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+      </div>
+      <h3>E-Commerce Operations</h3>
+      <p>Shopify optimization, merchandising, promotions, email marketing (Klaviyo), paid media strategy, and AOV growth.</p>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+      </div>
+      <h3>Wholesale Growth</h3>
+      <p>Account acquisition and retention across 100+ retail partners, pricing strategy (2.2x markup), and order volume forecasting.</p>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M6 3v18M18 3v18M6 9h12M6 15h12"/></svg>
+      </div>
+      <h3>Inventory &amp; Forecasting</h3>
+      <p>Production planning, SKU optimization across hundreds of products, and balancing growth with cash flow and inventory risk.</p>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 3v18"/></svg>
+      </div>
+      <h3>B2B Marketing Strategy</h3>
+      <p>Full-funnel marketing execution, promotional cadence planning, bundles, GWP thresholds, and launch strategy.</p>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+      </div>
+      <h3>Process &amp; SOPs</h3>
+      <p>Building and refining standard operating procedures for inventory, QC, fulfillment, and CX to improve scalability.</p>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+      </div>
+      <h3>Organizational Leadership</h3>
+      <p>Cross-functional coordination across marketing, production, fulfillment, finance, and CX — translating strategy into weekly priorities.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ 05 · FEATURED PROJECTS ═══════════════════ -->
+<section class="projects" id="projects">
+  <div class="projects-inner">
+    <div class="reveal">
+      <span class="section-number">04</span>
+      <p class="section-label">Featured Projects</p>
+      <h2 class="section-title">Selected work</h2>
+    </div>
+    <div class="projects-grid">
+      <div class="project-card reveal">
+        <div class="project-image">Project image 1</div>
+        <div class="project-overlay">
+          <p class="project-num">01</p>
+          <h3>Wholesale Scaling</h3>
+          <p>Grew wholesale revenue 25%+ at KLD</p>
+        </div>
+      </div>
+      <div class="project-card reveal">
+        <div class="project-image">Project image 2</div>
+        <div class="project-overlay">
+          <p class="project-num">02</p>
+          <h3>B2B + DTC Website Rebuild</h3>
+          <p>Full site rebuild improving conversion &amp; efficiency</p>
+        </div>
+      </div>
+      <div class="project-card reveal">
+        <div class="project-image">Project image 3</div>
+        <div class="project-overlay">
+          <p class="project-num">03</p>
+          <h3>Inventory Systems Overhaul</h3>
+          <p>SKU optimization across hundreds of products</p>
+        </div>
+      </div>
+      <div class="project-card reveal">
+        <div class="project-image">Project image 4</div>
+        <div class="project-overlay">
+          <p class="project-num">04</p>
+          <h3>DTC Growth Engine</h3>
+          <p>Shopify, Klaviyo &amp; paid media optimization</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ 06 · CASE STUDIES ═══════════════════ -->
+<section class="case-studies" id="case-studies">
+  <div class="reveal">
+    <span class="section-number">05</span>
+    <p class="section-label">Case Studies</p>
+    <h2 class="section-title">In-depth projects</h2>
+  </div>
+
+  <div class="case-study reveal">
+    <div class="case-image">Case study image 1</div>
+    <div class="case-content">
+      <div class="case-num">01</div>
+      <h3>Scaling Wholesale 25%+</h3>
+      <p>Took ownership of Karen Lazar Design's entire wholesale channel — over 100 retail accounts — and drove 25%+ revenue growth through strategic account acquisition, retention programs, and optimized pricing strategy with a 2.2x markup structure.</p>
+      <p>Built forecasting models to predict order volume, aligned production schedules with retail demand cycles, and created repeatable systems for onboarding new accounts efficiently.</p>
+      <div class="case-tags">
+        <span class="case-tag">B2B Sales</span>
+        <span class="case-tag">Revenue Growth</span>
+        <span class="case-tag">Pricing Strategy</span>
+        <span class="case-tag">Forecasting</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="case-study reveal">
+    <div class="case-image">Case study image 2</div>
+    <div class="case-content">
+      <div class="case-num">02</div>
+      <h3>Full B2B + DTC Website Rebuild</h3>
+      <p>Directed a complete website rebuild for both the B2B wholesale portal and DTC storefront. Managed developers, made UX decisions, and redesigned backend workflows to improve conversion rate and operational efficiency.</p>
+      <p>The new site supported better merchandising, streamlined the wholesale ordering process, and enabled more effective promotional execution across both channels.</p>
+      <div class="case-tags">
+        <span class="case-tag">Shopify</span>
+        <span class="case-tag">UX Strategy</span>
+        <span class="case-tag">Conversion Optimization</span>
+        <span class="case-tag">Project Management</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="case-study reveal">
+    <div class="case-image">Case study image 3</div>
+    <div class="case-content">
+      <div class="case-num">03</div>
+      <h3>Operational Infrastructure at Scale</h3>
+      <p>Built the operational backbone for a fast-growing jewelry brand — from inventory SOPs and QC processes to fulfillment workflows and 3PL coordination that ensured on-time delivery during peak periods like BFCM and holiday launches.</p>
+      <p>Created systems that reduced operational errors, improved scalability, and maintained 65-75% gross margins while the business continued to expand across channels.</p>
+      <div class="case-tags">
+        <span class="case-tag">SOPs</span>
+        <span class="case-tag">3PL Management</span>
+        <span class="case-tag">Fulfillment</span>
+        <span class="case-tag">Margin Optimization</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ 07 · OTHER WORK ═══════════════════ -->
+<section class="other-work" id="other-work">
+  <div class="other-work-inner">
+    <div class="reveal">
+      <span class="section-number">06</span>
+      <p class="section-label">Additional Work</p>
+      <h2 class="section-title">Other projects</h2>
+    </div>
+    <div class="work-list">
+      <div class="work-item reveal">
+        <span class="work-year">2025</span>
+        <div>
+          <h3>Peak Season Fulfillment Strategy</h3>
+          <p>Led BFCM and holiday logistics ensuring on-time delivery across all channels</p>
+        </div>
+        <span class="work-arrow">→</span>
+      </div>
+      <div class="work-item reveal">
+        <span class="work-year">2024</span>
+        <div>
+          <h3>AOV Growth Initiative</h3>
+          <p>Drove average order value from ~$175 to ~$223 through bundles and GWP thresholds</p>
+        </div>
+        <span class="work-arrow">→</span>
+      </div>
+      <div class="work-item reveal">
+        <span class="work-year">2023</span>
+        <div>
+          <h3>Vendor Negotiation &amp; Cost Optimization</h3>
+          <p>Renegotiated vendor contracts to optimize cost structure while maintaining brand quality</p>
+        </div>
+        <span class="work-arrow">→</span>
+      </div>
+      <div class="work-item reveal">
+        <span class="work-year">2022</span>
+        <div>
+          <h3>Klaviyo Email Marketing Build-Out</h3>
+          <p>Implemented email automation flows and promotional cadence supporting DTC growth</p>
+        </div>
+        <span class="work-arrow">→</span>
+      </div>
+      <div class="work-item reveal">
+        <span class="work-year">2021</span>
+        <div>
+          <h3>Operations Playbook Creation</h3>
+          <p>Built foundational SOPs for inventory, QC, fulfillment, and customer experience</p>
+        </div>
+        <span class="work-arrow">→</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ 08 · TESTIMONIALS ═══════════════════ -->
+<section class="testimonials" id="testimonials">
+  <div class="reveal">
+    <span class="section-number">07</span>
+    <p class="section-label">Testimonials</p>
+    <h2 class="section-title">Kind words</h2>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial-card reveal">
+      <div class="testimonial-quote">&ldquo;</div>
+      <p>Sam doesn't just manage operations — she builds the systems that let you focus on growing the brand. She's the person every founder needs but can't find.</p>
+      <div class="testimonial-author">Placeholder Name</div>
+      <div class="testimonial-role">Founder / CEO</div>
+    </div>
+    <div class="testimonial-card reveal">
+      <div class="testimonial-quote">&ldquo;</div>
+      <p>She took our wholesale channel from chaotic to scalable. The processes she put in place are still running smoothly and continue to drive growth quarter over quarter.</p>
+      <div class="testimonial-author">Placeholder Name</div>
+      <div class="testimonial-role">Retail Partner</div>
+    </div>
+    <div class="testimonial-card reveal">
+      <div class="testimonial-quote">&ldquo;</div>
+      <p>Sam has this rare ability to see the big picture while also caring about the smallest details. She made our holiday launch the smoothest we've ever had.</p>
+      <div class="testimonial-author">Placeholder Name</div>
+      <div class="testimonial-role">Colleague</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ 09 · RESUME ═══════════════════ -->
+<section class="resume" id="resume">
+  <div class="resume-inner">
+    <div class="resume-col reveal">
+      <h3>Experience</h3>
+      <div class="resume-entry">
+        <div class="resume-entry-period">August 2021 — Present</div>
+        <h4>Wholesale Account &amp; Operations Manager</h4>
+        <div class="resume-place">Karen Lazar Design, Los Angeles</div>
+        <p>End-to-end operations and revenue execution across wholesale (100+ retail accounts) and DTC channels for a multi-million-dollar demi-fine jewelry brand.</p>
+      </div>
+      <div class="resume-entry">
+        <div class="resume-entry-period">June 2019 — February 2022</div>
+        <h4>Production &amp; Operations Associate</h4>
+        <div class="resume-place">Hilary Hamer Weddings and Events, Los Angeles</div>
+        <p>Managed production logistics and operations for a luxury weddings and events company in Los Angeles.</p>
+      </div>
+      <div class="resume-entry">
+        <div class="resume-entry-period">August 2020 — February 2021</div>
+        <h4>Social Media Manager</h4>
+        <div class="resume-place">Bella Skin Institute, Calabasas</div>
+        <p>Managed social media strategy and content creation for a skincare clinic.</p>
+      </div>
+      <div class="resume-entry">
+        <div class="resume-entry-period">June 2017 — January 2019</div>
+        <h4>Stylist</h4>
+        <div class="resume-place">Free People, Brentwood</div>
+        <p>Styling and client-facing retail experience at the Brentwood location.</p>
+      </div>
+    </div>
+    <div class="resume-col reveal">
+      <h3>Education</h3>
+      <div class="resume-entry">
+        <div class="resume-entry-period">2016 — 2020</div>
+        <h4>Bachelor's, Communication</h4>
+        <div class="resume-place">UC Santa Barbara</div>
+        <p>Foundation in communication strategy, organizational dynamics, and media — applied to brand operations and cross-functional leadership.</p>
+      </div>
+      <div class="resume-entry">
+        <div class="resume-entry-period">2012 — 2016</div>
+        <h4>High School Diploma</h4>
+        <div class="resume-place">Louisville High School</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ 10 · CONTACT ═══════════════════ -->
+<section class="contact" id="contact">
+  <div class="contact-inner reveal">
+    <span class="section-number">08</span>
+    <h2 class="contact-title">Let's build<br>something <em>together</em></h2>
+    <p>Whether you're a founder looking for an operations partner, a brand ready to scale, or just want to connect — I'd love to hear from you.</p>
+    <div class="contact-links">
+      <div class="contact-link">
+        <span class="contact-link-label">Email</span>
+        <a href="mailto:samantha.j.rasmussen@gmail.com" class="contact-link-value">samantha.j.rasmussen@gmail.com</a>
+      </div>
+      <div class="contact-link">
+        <span class="contact-link-label">LinkedIn</span>
+        <a href="https://www.linkedin.com/in/sam-rasmussen-1098sjr/" class="contact-link-value">linkedin.com/in/sam-rasmussen</a>
+      </div>
+      <div class="contact-link">
+        <span class="contact-link-label">Location</span>
+        <span class="contact-link-value">Los Angeles, CA</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ FOOTER ═══════════════════ -->
+<footer>
+  <span>&copy; 2026 Sam Rasmussen. All rights reserved.</span>
+  <div class="footer-social">
+    <a href="https://www.linkedin.com/in/sam-rasmussen-1098sjr/">LinkedIn</a>
+  </div>
+</footer>
+
+<!-- ═══════════════════ SCRIPTS ═══════════════════ -->
+<script>
+  // Navbar scroll effect
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  // Mobile nav toggle
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', () => {
+    navLinks.classList.toggle('open');
+  });
+  navLinks.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => navLinks.classList.remove('open'));
+  });
+
+  // Scroll reveal animations
+  const revealElements = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+  revealElements.forEach(el => observer.observe(el));
+
+  // Smooth scroll for anchor links
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
